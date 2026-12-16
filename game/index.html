@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Twin Pictures — a spot-the-difference hunt</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div id="app">
+  <header id="topbar">
+    <div id="brand">
+      <div id="brand-mark" aria-hidden="true"><span class="ring ring-a"></span><span class="ring ring-b"></span></div>
+      <div>
+        <h1>Twin Pictures</h1>
+        <p id="tagline">Two pictures, ten quiet lies. Find them all.</p>
+      </div>
+    </div>
+    <nav id="scene-tabs" aria-label="Choose a scene"></nav>
+  </header>
+
+  <section id="hud" aria-label="Game status">
+    <div class="hud-card" id="counter-card">
+      <div id="counter-big"><span id="found-count">0</span><span id="counter-of"> / 10 found</span></div>
+      <div id="counter-sub"><strong id="remain-count">10</strong> differences still hiding</div>
+      <div id="pips" aria-hidden="true"></div>
+    </div>
+    <div class="hud-card" id="timer-card">
+      <div id="timer-big">4:00</div>
+      <div id="timer-track"><div id="timer-fill"></div></div>
+      <div id="timer-sub">time left</div>
+    </div>
+    <div class="hud-card" id="score-card">
+      <div id="score-big">0</div>
+      <div id="score-sub">score <span id="combo-badge" hidden>combo ×2</span></div>
+      <div id="best-sub"></div>
+    </div>
+    <div id="hud-buttons">
+      <button id="btn-hint" type="button">Hint <span id="hint-count">(3)</span> <kbd>H</kbd></button>
+      <button id="btn-pause" type="button">Pause <kbd>P</kbd></button>
+      <button id="btn-restart" type="button">Restart <kbd>R</kbd></button>
+      <button id="btn-sound" type="button" aria-pressed="true">Sound on</button>
+    </div>
+  </section>
+
+  <main id="stage">
+    <figure class="panel" id="panel-left">
+      <figcaption><span class="panel-tag">Original</span><span class="panel-name"></span></figcaption>
+      <div class="canvas-wrap" id="wrap-left" tabindex="0" role="application"
+           aria-label="Original picture. Click a difference, or use arrow keys and Enter."></div>
+    </figure>
+    <div id="vs-badge" aria-hidden="true">vs</div>
+    <figure class="panel" id="panel-right">
+      <figcaption><span class="panel-tag tag-alt">Altered copy</span><span class="panel-name"></span></figcaption>
+      <div class="canvas-wrap" id="wrap-right" tabindex="0" role="application"
+           aria-label="Altered picture. Click a difference, or use arrow keys and Enter."></div>
+    </figure>
+    <div id="overlay" hidden>
+      <div id="overlay-card">
+        <div id="overlay-stars" aria-hidden="true"></div>
+        <h2 id="overlay-title">Scene complete!</h2>
+        <p id="overlay-text"></p>
+        <div id="overlay-buttons">
+          <button id="btn-next" type="button">Next scene →</button>
+          <button id="btn-again" type="button">Play again</button>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <div id="toast" role="status" aria-live="polite"></div>
+
+  <footer id="helpbar">
+    <span><strong>Click</strong> either picture where they differ</span>
+    <span><kbd>←↑↓→</kbd> move the lens · <kbd>Enter</kbd> mark</span>
+    <span><kbd>H</kbd> hint (−150) · wrong click −5s</span>
+    <span><kbd>1</kbd><kbd>2</kbd><kbd>3</kbd> switch scene</span>
+  </footer>
+</div>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
